@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Canteen</title>
+  <script defer src="admin.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-yellow-100 to-orange-200">
+  <h1 class="text-3xl font-bold mb-6">🍱 Admin - Mark Order Ready</h1>
+
+  <div class="bg-white shadow-xl rounded-lg p-6 w-96 text-center">
+    <input type="email" id="email" placeholder="User Email" class="border p-2 w-full mb-3 rounded" />
+    <input type="text" id="phone" placeholder="User Phone (+91...)" class="border p-2 w-full mb-3 rounded" />
+    <button id="notifyBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">
+      Notify User (Order Ready)
+    </button>
+  </div>
+</body>
+</html>

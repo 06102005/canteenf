@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Canteen Pre-Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="welcome-bg">
+  <div class="center-content">
+    <h1>Welcome to Canteen Pre-Order 🍽️</h1>
+    <button onclick="goTo('canteen.html')" class="glow-button">Let’s Order 🍴</button>
+  </div>
+
+  <script src="script.js"></script>  <!-- keep this to load your main JS -->
+<script>
+  async function placeOrder() {
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const total = document.getElementById("total").innerText.replace("₹", "");
+
+    // Example cart items — replace with your actual cart logic
+    const cart = [
+      { name: "Idly", price: 30 },
+      { name: "Dosa", price: 40 },
+    ];
+
+    try {
+      const response = await fetch("http://localhost:5000/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, phone, cart, total }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("✅ Order placed! Check your email and SMS for confirmation.");
+      } else {
+        alert("❌ " + data.message);
+      }
+    } catch (error) {
+      console.error("Error placing order:", error);
+      alert("⚠️ Failed to connect to backend.");
+    }
+  }
+</script>
+</body>
+</html>

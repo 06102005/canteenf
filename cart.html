@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2 class="page-title">Your Cart</h2>
+
+  <div class="cart-container" id="cartItems"></div>
+
+  <input type="email" id="email" placeholder="Enter your email" class="email-input" />
+
+  <input type="text" id="phone" placeholder="Enter your phone number" class="border p-2 rounded w-full mt-2">
+
+  <button onclick="placeOrder()">Place Order</button>
+
+  <p id="message" class="message"></p>
+
+  <script src="script.js">
+    document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value; // new input for phone number
+  const total = document.getElementById("totalPrice").innerText.replace("₹", "");
+
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const response = await fetch("http://localhost:5000/api/order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, phone, cart, total }),
+  });
+
+  const data = await response.json();
+  alert(data.message);
+});
+
+  </script>
+</body>
+</html>

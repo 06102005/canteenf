@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #fff;
+  text-shadow: 1px 1px 5px #000;
+}
+
+/* Welcome Page */
+.welcome-bg {
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+  background-size: 400% 400%;
+  animation: gradient 8s ease infinite;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.glow-button {
+  background: #fff;
+  color: #ff4081;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+.glow-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.9);
+}
+
+/* Canteen Page */
+.page-title {
+  margin: 20px 0;
+  color: #333;
+}
+
+.canteen-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.canteen-card {
+  background: #fff;
+  border-radius: 12px;
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.canteen-card:hover {
+  transform: scale(1.05);
+}
+
+.canteen-card img {
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Menu Page */
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+}
+
+.menu-item {
+  background: #fff;
+  border-radius: 10px;
+  width: 200px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.menu-item:hover {
+  transform: scale(1.05);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 130px;
+  border-radius: 10px 10px 0 0;
+}
+
+.add-btn {
+  background: #ff4081;
+  border: none;
+  padding: 8px 15px;
+  color: #fff;
+  border-radius: 20px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.cart-btn {
+  margin: 20px;
+  padding: 10px 25px;
+  background: #00c853;
+  border: none;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* Cart Page */
+.cart-container {
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.email-input {
+  padding: 10px;
+  width: 250px;
+  margin: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.place-order {
+  padding: 10px 20px;
+  background: #2196f3;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.message {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+}
